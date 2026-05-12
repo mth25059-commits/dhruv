@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruv Kumar | AI Automation & Web Architect</title>
+    <meta name="description" content="Dhruv Kumar - Expert AI Automation, Web Design, Telegram Bot Development, and Cloud VPS Management. Building intelligent digital experiences.">
+    <meta name="keywords" content="AI Automation, Web Design, Telegram Bot, Cloud VPS, WordPress, Dhruv Kumar, Freelance Developer India">
+    <meta name="author" content="Dhruv Kumar">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Dhruv Kumar | AI Automation & Web Architect">
+    <meta property="og:description" content="Building intelligent digital experiences through AI-powered automation and next-gen web design.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dhruvkumar.dev">
+    <meta property="og:image" content="https://dhruvkumar.dev/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dhruv Kumar | AI Automation & Web Architect">
+    <meta name="twitter:description" content="Building intelligent digital experiences through AI-powered automation.">
+    <link rel="canonical" href="https://dhruvkumar.dev">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dhruv Kumar",
+        "url": "https://dhruvkumar.dev",
+        "jobTitle": "AI Automation & Web Architect",
+        "email": "dxruxkumar@gmail.com",
+        "telephone": "+91-95406-93239",
+        "sameAs": [
+            "https://t.me/dhruv_kumar"
+        ],
+        "knowsAbout": ["AI Automation", "Web Design", "Telegram Bot Development", "Cloud VPS", "WordPress"],
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN"
+        }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #faf8f5;
+            --surface: #ffffff;
+            --surface-warm: #f5f0eb;
+            --text: #1a1a2e;
+            --text-muted: #6b7280;
+            --text-light: #9ca3af;
+            --accent: #6366f1;
+            --accent2: #8b5cf6;
+            --accent3: #ec4899;
+            --accent-glow: rgba(99,102,241,0.15);
+            --warm-gradient: linear-gradient(135deg, #fef3c7 0%, #fce7f3 50%, #e0e7ff 100%);
+            --card-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --card-shadow-hover: 0 12px 48px rgba(99,102,241,0.12);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 3D Globe Canvas */
+        #globe-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250,248,245,0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+        .nav.scrolled {
+            padding: 0.8rem 3rem;
+            background: rgba(250,248,245,0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            flex-direction: column;
+            padding-top: 10rem;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+            font-weight: 500;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.3); }
+            50% { box-shadow: 0 0 0 10px rgba(99,102,241,0); }
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        .btn-outline {
+            background: var(--surface);
+            color: var(--text);
+            border: 1.5px solid rgba(0,0,0,0.1);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text);
+        }
+        .section-title span {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            border-radius: 0 0 4px 4px;
+        }
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(99,102,241,0.15);
+        }
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.2);
+        }
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .skill-level {
+            margin-top: 1.2rem;
+            height: 6px;
+            background: rgba(0,0,0,0.04);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .skill-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Portfolio Section - Numbered Cards */
+        .portfolio-section {
+            flex-direction: column;
+            padding: 6rem 2rem;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            width: 100%;
+        }
+        .portfolio-card {
+            background: var(--surface);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--card-shadow);
+        }
+        .portfolio-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(99,102,241,0.12);
+        }
+        .portfolio-number {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(99,102,241,0.15);
+            z-index: 2;
+            line-height: 1;
+        }
+        .portfolio-preview {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #fef3c7 100%);
+        }
+        .portfolio-preview-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .portfolio-preview-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+        }
+        .portfolio-preview-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .portfolio-preview-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .portfolio-preview-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.9) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        .portfolio-info {
+            padding: 1.8rem;
+        }
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .portfolio-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+        .portfolio-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .portfolio-tags span {
+            padding: 0.35rem 0.9rem;
+            background: rgba(99,102,241,0.06);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 500;
+            border: 1px solid rgba(99,102,241,0.1);
+        }
+        .view-btn {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            padding: 0.9rem 1.8rem;
+            background: rgba(255,255,255,0.95);
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .portfolio-card:hover .view-btn {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* AI Agent Section with Groq */
+        .agent-section {
+            flex-direction: column;
+            padding: 6rem 2rem;
+        }
+        .agent-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--surface);
+            border-radius: 28px;
+            border: 1px solid rgba(0,0,0,0.06);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .agent-header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(236,72,153,0.05));
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .agent-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .agent-header-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .agent-header-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .agent-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: rgba(34,197,94,0.08);
+            border: 1px solid rgba(34,197,94,0.2);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: #16a34a;
+            font-weight: 600;
+        }
+        .agent-chat {
+            padding: 2rem;
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            background: var(--surface-warm);
+        }
+        .chat-message {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.4s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .chat-avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.2);
+        }
+        .chat-avatar.user {
+            background: var(--surface);
+            border: 2px solid rgba(0,0,0,0.08);
+        }
+        .chat-content {
+            background: var(--surface);
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            border-top-left-radius: 4px;
+            max-width: 80%;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .chat-content.user {
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+            border: 1px solid rgba(99,102,241,0.12);
+        }
+        .chat-content code {
+            background: rgba(0,0,0,0.05);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 0.3rem;
+            padding: 0.5rem 0;
+        }
+        .typing-indicator span {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); opacity: 0.4; }
+            50% { transform: translateY(-6px); opacity: 1; }
+        }
+        .agent-input {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            gap: 1rem;
+            background: var(--surface);
+        }
+        .agent-input input {
+            flex: 1;
+            background: var(--surface-warm);
+            border: 1.5px solid rgba(0,0,0,0.08);
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            color: var(--text);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .agent-input input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.08);
+        }
+        .agent-input button {
+            padding: 0.9rem 1.8rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .agent-input button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .agent-input button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* VPS Terminal */
+        .vps-section {
+            flex-direction: column;
+            padding: 6rem 2rem;
+        }
+        .vps-terminal {
+            max-width: 850px;
+            width: 100%;
+            background: #0f0f1a;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .terminal-header {
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .terminal-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+        }
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+        .terminal-title {
+            margin-left: 0.8rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+        .terminal-body {
+            padding: 1.5rem;
+            min-height: 350px;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+        }
+        .terminal-line {
+            margin-bottom: 0.3rem;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+        .terminal-prompt {
+            color: #27c93f;
+            font-weight: 600;
+        }
+        .terminal-command {
+            color: #e2e8f0;
+        }
+        .terminal-output {
+            color: rgba(255,255,255,0.5);
+        }
+        .terminal-success {
+            color: #22c55e;
+        }
+        .terminal-error {
+            color: #ef4444;
+        }
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px; height: 16px;
+            background: var(--accent);
+            animation: cursorBlink 1s infinite;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Telegram Bot Section */
+        .tg-section {
+            flex-direction: column;
+            padding: 6rem 2rem;
+        }
+        .tg-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--surface);
+            border-radius: 28px;
+            border: 1px solid rgba(0,0,0,0.06);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .tg-header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #0088cc, #00a8e8);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .tg-header-icon {
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .tg-header-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .tg-header-info p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        .tg-body {
+            padding: 2.5rem;
+        }
+        .tg-demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .tg-demo-card {
+            background: var(--surface-warm);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .tg-demo-card:hover {
+            border-color: rgba(0,136,204,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,136,204,0.1);
+        }
+        .tg-demo-card.active {
+            border-color: #0088cc;
+            background: rgba(0,136,204,0.04);
+        }
+        .tg-demo-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tg-demo-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .tg-message-preview {
+            background: #f0f9ff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,136,204,0.1);
+        }
+        .tg-message-bubble {
+            background: white;
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .tg-message-bubble.bot {
+            background: linear-gradient(135deg, #0088cc, #00a8e8);
+            color: white;
+            border: none;
+        }
+        .tg-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .tg-status-dot {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            flex-direction: column;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--surface-warm) 100%);
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            width: 100%;
+            align-items: start;
+        }
+        .contact-info h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .contact-info > p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+            box-shadow: var(--card-shadow);
+        }
+        .contact-link:hover {
+            border-color: rgba(99,102,241,0.2);
+            transform: translateX(8px);
+            box-shadow: var(--card-shadow-hover);
+        }
+        .contact-link-icon {
+            width: 48px; height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .contact-link-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .contact-link-info span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--surface-warm);
+            border: 1.5px solid rgba(0,0,0,0.08);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            color: var(--text);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.08);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        /* Floating WhatsApp */
+        .floating-wp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+            transition: all 0.3s ease;
+            animation: wpPulse 2s infinite;
+        }
+        .floating-wp:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+        }
+        @keyframes wpPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.3); }
+            50% { box-shadow: 0 4px 30px rgba(37,211,102,0.5); }
+        }
+        .floating-wp-tooltip {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--surface);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: var(--card-shadow);
+            color: var(--text);
+            font-weight: 500;
+        }
+        .floating-wp:hover .floating-wp-tooltip {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--surface);
+        }
+        footer .heart {
+            color: #ec4899;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .contact-container { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .tg-demo-grid { grid-template-columns: 1fr; }
+            .agent-container { margin: 0 -1rem; border-radius: 0; }
+            .floating-wp { bottom: 1rem; right: 1rem; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-warm); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <canvas id="globe-canvas"></canvas>
+
+    <nav class="nav" id="navbar">
+        <div class="nav-logo">Dhruv.</div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#agent">AI Agent</a></li>
+            <li><a href="#tg">Telegram</a></li>
+            <li><a href="#vps">Cloud</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-wrapper">
+        <section class="hero" id="hero">
+            <div class="hero-badge">
+                <span class="live-dot" style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:0.3rem;"></span>
+                Available for new projects
+            </div>
+            <h1>
+                Hey, I build<br>
+                <span class="gradient-text">AI-powered</span><br>
+                digital experiences
+            </h1>
+            <p class="hero-subtitle">
+                Freelance AI automation & web architect helping brands ship intelligent solutions 
+                with clean code, beautiful design, and zero bloat.
+            </p>
+            <div class="hero-cta">
+                <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Let's Chat</a>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div style="max-width: 1200px; width: 100%;">
+                <div class="section-header">
+                    <div class="section-number">01</div>
+                    <div class="section-tag">Expertise</div>
+                    <h2 class="section-title">My <span>Skill Arsenal</span></h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card" data-skill="95">
+                        <div class="skill-icon">🤖</div>
+                        <h3>AI Automation</h3>
+                        <p>Building intelligent workflows, chatbots, and automated systems using n8n, Make.com, and custom Python scripts.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                    <div class="skill-card" data-skill="92">
+                        <div class="skill-icon">💬</div>
+                        <h3>Telegram Bot Development</h3>
+                        <p>Custom bots with payment integration, admin panels, broadcast messaging, and real-time webhook automation.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                    <div class="skill-card" data-skill="88">
+                        <div class="skill-icon">☁️</div>
+                        <h3>Cloud VPS Management</h3>
+                        <p>Server deployment, Docker containerization, SSL setup, CI/CD pipelines on AWS, DigitalOcean, and Hetzner.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                    <div class="skill-card" data-skill="94">
+                        <div class="skill-icon">🎨</div>
+                        <h3>AI Web Design</h3>
+                        <p>Creating stunning, conversion-focused designs using AI tools combined with Figma and modern design principles.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                    <div class="skill-card" data-skill="90">
+                        <div class="skill-icon">💻</div>
+                        <h3>Web Development</h3>
+                        <p>Full-stack development with React, Next.js, Tailwind CSS, and performance-optimized, responsive code.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                    <div class="skill-card" data-skill="86">
+                        <div class="skill-icon">🌐</div>
+                        <h3>WordPress Development</h3>
+                        <p>Custom themes, plugin development, performance optimization, and complete site migrations with ACF.</p>
+                        <div class="skill-level"><div class="skill-level-fill"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="portfolio">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <div class="section-tag">Portfolio</div>
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" onclick="window.open('https://petvet-lilac.vercel.app/','_blank')">
+                    <div class="portfolio-number">01</div>
+                    <div class="portfolio-preview">
+                        <div class="portfolio-preview-inner">
+                            <div class="portfolio-preview-icon">🐾</div>
+                            <div class="portfolio-preview-title">Vet Pulse</div>
+                            <div class="portfolio-preview-sub">Premium Pet Care</div>
+                        </div>
+                        <div class="portfolio-preview-overlay">
+                            <span class="live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Vet Pulse Pet Clinic</h3>
+                        <p>A comprehensive veterinary care platform with appointment booking, service listings, and emergency contacts.</p>
+                        <div class="portfolio-tags">
+                            <span>React</span>
+                            <span>Tailwind</span>
+                            <span>Responsive</span>
+                            <span>AI Design</span>
+                        </div>
+                    </div>
+                    <div class="view-btn">View Live →</div>
+                </div>
+
+                <div class="portfolio-card" onclick="window.open('https://vetvet-phi.vercel.app/','_blank')">
+                    <div class="portfolio-number">02</div>
+                    <div class="portfolio-preview">
+                        <div class="portfolio-preview-inner" style="background:linear-gradient(135deg,#ede9fe 0%,#fce7f3 50%,#fef3c7 100%);">
+                            <div class="portfolio-preview-icon">🏥</div>
+                            <div class="portfolio-preview-title">VetPulse</div>
+                            <div class="portfolio-preview-sub">24/7 Veterinary</div>
+                        </div>
+                        <div class="portfolio-preview-overlay">
+                            <span class="live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>VetPulse Gurugram</h3>
+                        <p>Advanced pet healthcare portal with specialist profiles, service packages, and real-time consultation booking.</p>
+                        <div class="portfolio-tags">
+                            <span>Next.js</span>
+                            <span>GSAP</span>
+                            <span>Animations</span>
+                            <span>UI/UX</span>
+                        </div>
+                    </div>
+                    <div class="view-btn">View Live →</div>
+                </div>
+
+                <div class="portfolio-card" onclick="window.open('https://cure-of-eyes.vercel.app/','_blank')">
+                    <div class="portfolio-number">03</div>
+                    <div class="portfolio-preview">
+                        <div class="portfolio-preview-inner" style="background:linear-gradient(135deg,#e0f2fe 0%,#f0fdf4 50%,#fef9c3 100%);">
+                            <div class="portfolio-preview-icon">👁️</div>
+                            <div class="portfolio-preview-title">Cure Eyes</div>
+                            <div class="portfolio-preview-sub">Eye Care Delhi NCR</div>
+                        </div>
+                        <div class="portfolio-preview-overlay">
+                            <span class="live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Cure Eye Clinic</h3>
+                        <p>Premier eye care platform with LASIK info, cataract surgery details, and online appointment system.</p>
+                        <div class="portfolio-tags">
+                            <span>React</span>
+                            <span>Healthcare</span>
+                            <span>Booking</span>
+                            <span>SEO</span>
+                        </div>
+                    </div>
+                    <div class="view-btn">View Live →</div>
+                </div>
+
+                <div class="portfolio-card" onclick="window.open('https://purevision-virid.vercel.app/','_blank')">
+                    <div class="portfolio-number">04</div>
+                    <div class="portfolio-preview">
+                        <div class="portfolio-preview-inner" style="background:linear-gradient(135deg,#f3e8ff 0%,#e0e7ff 50%,#dbeafe 100%);">
+                            <div class="portfolio-preview-icon">✨</div>
+                            <div class="portfolio-preview-title">PureVision</div>
+                            <div class="portfolio-preview-sub">Sector 102, Gurugram</div>
+                        </div>
+                        <div class="portfolio-preview-overlay">
+                            <span class="live-badge"><span class="live-dot"></span>Live</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>PureVision Eye Care</h3>
+                        <p>Elegant eye care centre with service showcases, doctor profiles, testimonials, and appointment forms.</p>
+                        <div class="portfolio-tags">
+                            <span>Modern UI</span>
+                            <span>Animations</span>
+                            <span>Forms</span>
+                            <span>Gallery</span>
+                        </div>
+                    </div>
+                    <div class="view-btn">View Live →</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="agent-section" id="agent">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <div class="section-tag">Live Demo</div>
+                <h2 class="section-title">AI <span>Agent</span></h2>
+                <p style="color:var(--text-muted);margin-top:1rem;max-width:500px;font-size:0.95rem;">
+                    Powered by Groq AI. Ask me anything about Dhruv's services, pricing, or tech stack.
+                </p>
+            </div>
+            <div class="agent-container">
+                <div class="agent-header">
+                    <div class="agent-avatar">🤖</div>
+                    <div class="agent-header-info">
+                        <h3>DhruvAI Assistant</h3>
+                        <p>Powered by Groq LLM (llama-3.3-70b)</p>
+                    </div>
+                    <div class="agent-status">
+                        <span class="live-dot" style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;"></span>
+                        Online
+                    </div>
+                </div>
+                <div class="agent-chat" id="agentChat">
+                    <div class="chat-message">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-content">
+                            Hi there! I am Dhruv's AI assistant powered by <code>Groq</code>. I can answer questions about his AI automation services, web design, Telegram bots, cloud VPS setup, and pricing. What would you like to know?
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-input">
+                    <input type="text" id="agentInput" placeholder="Ask about services, pricing, tech stack..." onkeypress="if(event.key==='Enter')sendAgentMessage()">
+                    <button id="sendBtn" onclick="sendAgentMessage()">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tg-section" id="tg">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <div class="section-tag">Integration</div>
+                <h2 class="section-title">Telegram <span>Bot</span></h2>
+                <p style="color:var(--text-muted);margin-top:1rem;max-width:500px;font-size:0.95rem;">
+                    Live Telegram bot integration. Send a real message to Dhruv directly from this page.
+                </p>
+            </div>
+            <div class="tg-container">
+                <div class="tg-header">
+                    <div class="tg-header-icon">✈️</div>
+                    <div class="tg-header-info">
+                        <h3>@dhruv_kumar_bot</h3>
+                        <p>AI Automation & Web Services Bot</p>
+                    </div>
+                </div>
+                <div class="tg-body">
+                    <div class="tg-demo-grid">
+                        <div class="tg-demo-card active" onclick="selectTgDemo(this, 'services')">
+                            <h4>📋 Services Menu</h4>
+                            <p>Browse all available services with pricing and details.</p>
+                        </div>
+                        <div class="tg-demo-card" onclick="selectTgDemo(this, 'contact')">
+                            <h4>📞 Quick Contact</h4>
+                            <p>Send a direct message to Dhruv via Telegram instantly.</p>
+                        </div>
+                        <div class="tg-demo-card" onclick="selectTgDemo(this, 'portfolio')">
+                            <h4>💼 Portfolio</h4>
+                            <p>View latest projects and case studies with live links.</p>
+                        </div>
+                        <div class="tg-demo-card" onclick="selectTgDemo(this, 'support')">
+                            <h4>🎧 24/7 Support</h4>
+                            <p>Get instant answers to common questions about services.</p>
+                        </div>
+                    </div>
+                    <div class="tg-message-preview" id="tgPreview">
+                        <div class="tg-message-bubble bot">
+                            👋 Welcome! I am Dhruv's assistant bot. How can I help you today?
+                        </div>
+                        <div class="tg-message-bubble">
+                            /services - View all services<br>
+                            /pricing - Get pricing info<br>
+                            /contact - Contact Dhruv<br>
+                            /portfolio - View projects
+                        </div>
+                    </div>
+                    <div class="tg-status">
+                        <span class="tg-status-dot"></span>
+                        <span>Bot is online and responding</span>
+                        <span style="margin-left:auto;font-size:0.75rem;color:var(--text-light);">Last updated: Just now</span>
+                    </div>
+                    <div style="margin-top:1.5rem;display:flex;gap:0.8rem;">
+                        <input type="text" id="tgMessageInput" placeholder="Type a message to send via Telegram..." 
+                            style="flex:1;padding:0.9rem 1.2rem;border:1.5px solid rgba(0,0,0,0.08);border-radius:14px;outline:none;font-family:'Inter',sans-serif;font-size:0.9rem;transition:all 0.3s;"
+                            onfocus="this.style.borderColor='#0088cc';this.style.boxShadow='0 0 0 4px rgba(0,136,204,0.08)';"
+                            onblur="this.style.borderColor='rgba(0,0,0,0.08)';this.style.boxShadow='none';"
+                            onkeypress="if(event.key==='Enter')sendTelegramMessage()">
+                        <button onclick="sendTelegramMessage()" 
+                            style="padding:0.9rem 1.8rem;background:linear-gradient(135deg,#0088cc,#00a8e8);border:none;border-radius:14px;color:white;font-weight:600;cursor:pointer;transition:all 0.3s;font-size:0.9rem;"
+                            onmouseover="this.style.transform='scale(1.05)';this.style.boxShadow='0 4px 20px rgba(0,136,204,0.3)';"
+                            onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none';">
+                            Send ✈️
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vps-section" id="vps">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <div class="section-tag">Infrastructure</div>
+                <h2 class="section-title">Cloud <span>VPS</span></h2>
+                <p style="color:var(--text-muted);margin-top:1rem;max-width:500px;font-size:0.95rem;">
+                    Live terminal preview demonstrating real server management workflows.
+                </p>
+            </div>
+            <div class="vps-terminal" id="vpsTerminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                    <span class="terminal-title">dhruv@vps-prod:~ / Ubuntu 22.04 LTS</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-line" style="animation-delay:0.1s">
+                        <span class="terminal-prompt">dhruv@vps-prod:~$</span>
+                        <span class="terminal-command"> ssh dhruv@prod-server</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay:0.3s">
+                        <span class="terminal-output">Welcome to Ubuntu 22.04.3 LTS (GNU/Linux 5.15.0 x86_64)</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay:0.5s">
+                        <span class="terminal-output"> * Documentation:  https://help.ubuntu.com</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay:0.7s">
+                        <span class="terminal-output"> * Management:     https://landscape.canonical.com</span>
+                    </div>
+                    <div class="terminal-line" style="animation-delay:0.9s">
+                        <span class="terminal-prompt">dhruv@vps-prod:~$</span>
+                        <span class="terminal-command"> sudo apt update && sudo apt upgrade -y</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="section-header">
+                <div class="section-number">06</div>
+                <div class="section-tag">Get in Touch</div>
+                <h2 class="section-title">Let's <span>Connect</span></h2>
+                <p style="color:var(--text-muted);margin-top:1rem;max-width:500px;font-size:0.95rem;">
+                    Have a project in mind? Let's discuss how I can help bring your vision to life.
+                </p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Contact Me</h2>
+                    <p>I am always excited to work on new projects. Whether you need AI automation, a stunning website, or a custom Telegram bot, I am here to help.</p>
+                    <div class="contact-links">
+                        <a href="mailto:dxruxkumar@gmail.com" class="contact-link">
+                            <div class="contact-link-icon">✉️</div>
+                            <div class="contact-link-info">
+                                <h4>Email</h4>
+                                <span>dxruxkumar@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/919540693239" target="_blank" class="contact-link">
+                            <div class="contact-link-icon" style="background:linear-gradient(135deg,#25d366,#128c7e);">📱</div>
+                            <div class="contact-link-info">
+                                <h4>WhatsApp</h4>
+                                <span>+91 95406 93239</span>
+                            </div>
+                        </a>
+                        <a href="https://t.me/dhruv_kumar" target="_blank" class="contact-link">
+                            <div class="contact-link-icon" style="background:linear-gradient(135deg,#0088cc,#00a8e8);">✈️</div>
+                            <div class="contact-link-info">
+                                <h4>Telegram</h4>
+                                <span>@dhruv_kumar</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Required</label>
+                            <select required>
+                                <option value="">Select a service...</option>
+                                <option value="ai-automation">AI Automation</option>
+                                <option value="web-design">Web Design</option>
+                                <option value="web-dev">Web Development</option>
+                                <option value="telegram-bot">Telegram Bot</option>
+                                <option value="wordpress">WordPress</option>
+                                <option value="cloud-vps">Cloud VPS Setup</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message →</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with <span class="heart">❤️</span> by Dhruv Kumar | AI Automation & Web Architect</p>
+            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--text-light);">
+                © 2024 All Rights Reserved | Built with Three.js, GSAP & Groq AI
+            </p>
+        </footer>
+    </div>
+
+    <a href="https://wa.me/919540693239" target="_blank" class="floating-wp">
+        <span style="font-size:1.5rem;">💬</span>
+        <span class="floating-wp-tooltip">Chat on WhatsApp</span>
+    </a>
+
+    <script>
+
+        // ===== THREE.JS 3D GLOBE WITH CODE PARTICLES =====
+        const canvas = document.getElementById('globe-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Globe
+        const globeGeometry = new THREE.IcosahedronGeometry(3, 4);
+        const globeMaterial = new THREE.MeshBasicMaterial({
+            color: 0x6366f1,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.12
+        });
+        const globe = new THREE.Mesh(globeGeometry, globeMaterial);
+        scene.add(globe);
+
+        // Inner glow sphere
+        const glowGeo = new THREE.IcosahedronGeometry(2.8, 3);
+        const glowMat = new THREE.MeshBasicMaterial({
+            color: 0x8b5cf6,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.06
+        });
+        const glowSphere = new THREE.Mesh(glowGeo, glowMat);
+        scene.add(glowSphere);
+
+        // Code particles
+        const codeSnippets = ['</>', '{ }', '=>', 'npm', 'git', 'AI', 'API', 'bot', 'CSS', 'JS', 'Py', 'SQL', 'AWS', 'Docker', 'Nginx', 'React', 'Node', 'Vue', 'PHP', 'WP'];
+        const particleGroup = new THREE.Group();
+
+        for (let i = 0; i < 60; i++) {
+            const canvas2 = document.createElement('canvas');
+            const ctx = canvas2.getContext('2d');
+            canvas2.width = 128;
+            canvas2.height = 64;
+            ctx.font = 'bold 24px monospace';
+            ctx.fillStyle = `hsl(${240 + Math.random() * 60}, 70%, 60%)`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(codeSnippets[Math.floor(Math.random() * codeSnippets.length)], 64, 32);
+
+            const texture = new THREE.CanvasTexture(canvas2);
+            const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, opacity: 0.7 });
+            const sprite = new THREE.Sprite(spriteMat);
+
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const radius = 3.5 + Math.random() * 2;
+
+            sprite.position.set(
+                radius * Math.sin(phi) * Math.cos(theta),
+                radius * Math.sin(phi) * Math.sin(theta),
+                radius * Math.cos(phi)
+            );
+            sprite.scale.set(0.8, 0.4, 1);
+            particleGroup.add(sprite);
+        }
+        scene.add(particleGroup);
+
+        // Floating dots
+        const dotsGeometry = new THREE.BufferGeometry();
+        const dotsCount = 300;
+        const dotsPos = new Float32Array(dotsCount * 3);
+        for (let i = 0; i < dotsCount * 3; i++) {
+            dotsPos[i] = (Math.random() - 0.5) * 25;
+        }
+        dotsGeometry.setAttribute('position', new THREE.BufferAttribute(dotsPos, 3));
+        const dotsMaterial = new THREE.PointsMaterial({
+            size: 0.04,
+            color: 0x6366f1,
+            transparent: true,
+            opacity: 0.4
+        });
+        const dots = new THREE.Points(dotsGeometry, dotsMaterial);
+        scene.add(dots);
+
+        camera.position.z = 10;
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        function animateGlobe() {
+            requestAnimationFrame(animateGlobe);
+            globe.rotation.y += 0.002;
+            globe.rotation.x += 0.001;
+            glowSphere.rotation.y -= 0.0015;
+            glowSphere.rotation.x -= 0.0008;
+            particleGroup.rotation.y += 0.001;
+            dots.rotation.y += 0.0003;
+
+            globe.rotation.x += mouseY * 0.0005;
+            globe.rotation.y += mouseX * 0.0005;
+
+            // Animate code particles
+            particleGroup.children.forEach((sprite, i) => {
+                sprite.material.opacity = 0.4 + Math.sin(Date.now() * 0.001 + i) * 0.3;
+                sprite.position.y += Math.sin(Date.now() * 0.0005 + i) * 0.002;
+            });
+
+            renderer.render(scene, camera);
+        }
+        animateGlobe();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ===== GSAP ANIMATIONS =====
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+
+        // Hero animations
+        gsap.from('.hero-badge', { opacity: 0, y: 30, duration: 1, delay: 0.3 });
+        gsap.from('.hero h1', { opacity: 0, y: 50, duration: 1.2, delay: 0.5 });
+        gsap.from('.hero-subtitle', { opacity: 0, y: 30, duration: 1, delay: 0.7 });
+        gsap.from('.hero-cta', { opacity: 0, y: 30, duration: 1, delay: 0.9 });
+
+        // Skills
+        gsap.utils.toArray('.skill-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none reverse' },
+                opacity: 0, y: 50, duration: 0.8, delay: i * 0.1
+            });
+        });
+        ScrollTrigger.create({
+            trigger: '#skills', start: 'top 60%',
+            onEnter: () => {
+                document.querySelectorAll('.skill-card').forEach(card => {
+                    card.querySelector('.skill-level-fill').style.width = card.getAttribute('data-skill') + '%';
+                });
+            }
+        });
+
+        // Portfolio
+        gsap.utils.toArray('.portfolio-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none reverse' },
+                opacity: 0, y: 60, scale: 0.95, duration: 0.8, delay: i * 0.15
+            });
+        });
+
+        // Other sections
+        gsap.from('.agent-container', { scrollTrigger: { trigger: '#agent', start: 'top 70%' }, opacity: 0, y: 50, duration: 1 });
+        gsap.from('.tg-container', { scrollTrigger: { trigger: '#tg', start: 'top 70%' }, opacity: 0, y: 50, duration: 1 });
+        gsap.from('.vps-terminal', { scrollTrigger: { trigger: '#vps', start: 'top 70%' }, opacity: 0, y: 50, duration: 1 });
+        gsap.from('.contact-info', { scrollTrigger: { trigger: '#contact', start: 'top 70%' }, opacity: 0, x: -50, duration: 1 });
+        gsap.from('.contact-form', { scrollTrigger: { trigger: '#contact', start: 'top 70%' }, opacity: 0, x: 50, duration: 1, delay: 0.2 });
+
+        // ===== GROQ AI CHATBOT =====
+        const GROQ_API_KEY = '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';
+        const chatHistory = [
+            { role: 'system', content: 'You are DhruvAI, an AI assistant for Dhruv Kumar who is an expert in AI Automation, Web Design, Telegram Bot Development, Cloud VPS Management, and WordPress Development. You help potential clients understand his services, pricing, and tech stack. Be friendly, professional, and concise. Pricing: AI Automation starts from Rs.15,000, Websites from Rs.25,000, Telegram Bots from Rs.10,000, Cloud VPS setup from Rs.8,000. Contact: dxruxkumar@gmail.com, WhatsApp: +91 95406 93239, Telegram: @dhruv_kumar.' }
+        ];
+
+        async function sendAgentMessage() {
+            const input = document.getElementById('agentInput');
+            const chat = document.getElementById('agentChat');
+            const sendBtn = document.getElementById('sendBtn');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message';
+            userMsg.innerHTML = `<div class="chat-avatar user">👤</div><div class="chat-content user">${escapeHtml(message)}</div>`;
+            chat.appendChild(userMsg);
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            // Typing indicator
+            const typing = document.createElement('div');
+            typing.className = 'chat-message';
+            typing.id = 'typing';
+            typing.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-content"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+            chat.appendChild(typing);
+            chat.scrollTop = chat.scrollHeight;
+            sendBtn.disabled = true;
+
+            chatHistory.push({ role: 'user', content: message });
+
+            try {
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${GROQ_API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: 'llama-3.3-70b-versatile',
+                        messages: chatHistory,
+                        temperature: 0.7,
+                        max_tokens: 500
+                    })
+                });
+
+                document.getElementById('typing').remove();
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const reply = data.choices[0].message.content;
+                    chatHistory.push({ role: 'assistant', content: reply });
+
+                    const botMsg = document.createElement('div');
+                    botMsg.className = 'chat-message';
+                    botMsg.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-content">${formatReply(reply)}</div>`;
+                    chat.appendChild(botMsg);
+                } else {
+                    throw new Error('API Error');
+                }
+            } catch (error) {
+                document.getElementById('typing')?.remove();
+                const fallback = getFallbackResponse(message);
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message';
+                botMsg.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-content">${fallback}</div>`;
+                chat.appendChild(botMsg);
+            }
+
+            chat.scrollTop = chat.scrollHeight;
+            sendBtn.disabled = false;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatReply(text) {
+            return text.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+        }
+
+        function getFallbackResponse(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('price') || lower.includes('cost') || lower.includes('rs.') || lower.includes('rupee')) {
+                return 'Here are the starting prices:<br><br>• <code>AI Automation</code>: Rs.15,000+<br>• <code>Website</code>: Rs.25,000+<br>• <code>Telegram Bot</code>: Rs.10,000+<br>• <code>Cloud VPS Setup</code>: Rs.8,000+<br>• <code>WordPress</code>: Rs.20,000+<br><br>Contact me for a custom quote based on your requirements!';
+            }
+            if (lower.includes('contact') || lower.includes('email') || lower.includes('whatsapp') || lower.includes('phone')) {
+                return 'You can reach Dhruv at:<br><br>📧 <code>dxruxkumar@gmail.com</code><br>📱 <code>+91 95406 93239</code> (WhatsApp)<br>✈️ <code>@dhruv_kumar</code> (Telegram)<br><br>He typically responds within 2 hours!';
+            }
+            if (lower.includes('ai') || lower.includes('automation')) {
+                return 'Dhruv specializes in AI automation using <code>n8n</code>, <code>Make.com</code>, and custom <code>Python</code> scripts. He can automate workflows, data processing, CRM integrations, email automation, social media scheduling, and AI-powered content generation.';
+            }
+            if (lower.includes('telegram') || lower.includes('bot')) {
+                return 'Dhruv develops custom Telegram bots with:<br><br>• Payment integration<br>• Admin panels<br>• Broadcast messaging<br>• User management<br>• Webhook integrations<br>• E-commerce functionality<br><br>Built with <code>Python</code> and <code>python-telegram-bot</code> library.';
+            }
+            if (lower.includes('web') || lower.includes('design')) {
+                return 'Dhruv builds modern, responsive websites using <code>React</code>, <code>Next.js</code>, and <code>Tailwind CSS</code>. His designs are conversion-focused with smooth animations, optimal performance, and SEO-friendly structure.';
+            }
+            if (lower.includes('vps') || lower.includes('cloud') || lower.includes('server')) {
+                return 'Dhruv manages cloud VPS on <code>AWS</code>, <code>DigitalOcean</code>, and <code>Hetzner</code>. Services include:<br><br>• Server setup & hardening<br>• SSL configuration<br>• Docker deployment<br>• CI/CD pipelines<br>• Nginx configuration<br>• Database management<br>• 24/7 monitoring';
+            }
+            return 'I can help you with information about Dhruv\'s services in <code>AI Automation</code>, <code>Web Design</code>, <code>Telegram Bots</code>, <code>Cloud VPS</code>, and <code>WordPress</code>. Ask me about pricing, tech stack, or how to get started!';
+        }
+
+        // ===== TELEGRAM BOT INTEGRATION =====
+        const TG_BOT_TOKEN = '8782631390:AAHUDKQN-fA2EiK1nMpgYvJxFvD89jmSLh0';
+        const TG_USER_ID = '7092478487';
+
+        const tgDemos = {
+            services: `<div class="tg-message-bubble bot">📋 <strong>Services Menu</strong></div>
+                <div class="tg-message-bubble">🤖 AI Automation - Rs.15,000+<br>🎨 Web Design - Rs.25,000+<br>💬 Telegram Bot - Rs.10,000+<br>☁️ Cloud VPS - Rs.8,000+<br>🌐 WordPress - Rs.20,000+</div>`,
+            contact: `<div class="tg-message-bubble bot">📞 <strong>Quick Contact</strong></div>
+                <div class="tg-message-bubble">📧 dxruxkumar@gmail.com<br>📱 +91 95406 93239<br>✈️ @dhruv_kumar<br><br>Type your message below to send directly!</div>`,
+            portfolio: `<div class="tg-message-bubble bot">💼 <strong>Latest Projects</strong></div>
+                <div class="tg-message-bubble">01. Vet Pulse Pet Clinic<br>02. VetPulse Gurugram<br>03. Cure Eye Clinic<br>04. PureVision Eye Care<br><br>All live at vercel.app</div>`,
+            support: `<div class="tg-message-bubble bot">🎧 <strong>24/7 Support</strong></div>
+                <div class="tg-message-bubble">Common commands:<br>/services - View services<br>/pricing - Get pricing<br>/contact - Contact info<br>/portfolio - View projects<br>/help - Full help menu</div>`
+        };
+
+        function selectTgDemo(card, type) {
+            document.querySelectorAll('.tg-demo-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            document.getElementById('tgPreview').innerHTML = tgDemos[type];
+        }
+
+        async function sendTelegramMessage() {
+            const input = document.getElementById('tgMessageInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const preview = document.getElementById('tgPreview');
+            preview.innerHTML += `<div class="tg-message-bubble" style="background:linear-gradient(135deg,#0088cc,#00a8e8);color:white;border:none;margin-left:auto;max-width:80%;">${escapeHtml(message)}</div>`;
+            preview.innerHTML += `<div class="tg-message-bubble bot" style="opacity:0.7;"><em>Sending via Telegram...</em></div>`;
+            input.value = '';
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TG_USER_ID,
+                        text: `🔔 New message from Portfolio:\n\n${message}\n\n📧 Reply to: dxruxkumar@gmail.com`,
+                        parse_mode: 'HTML'
+                    })
+                });
+
+                const bubbles = preview.querySelectorAll('.tg-message-bubble');
+                const lastBubble = bubbles[bubbles.length - 1];
+
+                if (response.ok) {
+                    lastBubble.innerHTML = '✅ <strong>Message sent successfully!</strong><br>Dhruv will reply on Telegram shortly.';
+                    lastBubble.style.opacity = '1';
+                } else {
+                    lastBubble.innerHTML = '⚠️ Bot demo mode active.<br>In production, this sends a real Telegram message to Dhruv.';
+                    lastBubble.style.opacity = '1';
+                }
+            } catch (error) {
+                const bubbles = preview.querySelectorAll('.tg-message-bubble');
+                bubbles[bubbles.length - 1].innerHTML = '⚠️ Connection issue. Please contact directly via WhatsApp or email.';
+            }
+        }
+
+        // ===== VPS TERMINAL DEMO =====
+        const terminalLines = [
+            { cmd: ' sudo systemctl status nginx', output: '● nginx.service - A high performance web server\n   Loaded: loaded (/lib/systemd/system/nginx.service; enabled)\n   Active: <span class="terminal-success">active (running)</span> since Mon 2024-01-15 10:30:00 UTC; 2h ago\n   Main PID: 1234 (nginx)\n   Tasks: 2 | Memory: 3.5M | CPU: 0.1%', delay: 800 },
+            { cmd: ' docker ps -a', output: 'CONTAINER ID   IMAGE          STATUS        PORTS                    NAMES\n<span class="terminal-success">abc123def456</span>   nginx:alpine   Up 2h         0.0.0.0:80->80/tcp       web-proxy\n<span class="terminal-success">xyz789uvw012</span>   node:18-alpine Up 5h         0.0.0.0:3000->3000/tcp   api-server\n<span class="terminal-success">pqr345stu678</span>   redis:7-alpine Up 3h         6379/tcp                 cache-redis', delay: 700 },
+            { cmd: ' certbot certificates', output: 'Saving debug log to /var/log/letsencrypt/letsencrypt.log\n\nFound the following certs:\n  Certificate Name: dhruvkumar.dev\n    Domains: dhruvkumar.dev www.dhruvkumar.dev\n    <span class="terminal-success">Expiry Date: 2024-04-15 10:30:00+00:00 (VALID: 89 days)</span>\n    Certificate Path: /etc/letsencrypt/live/dhruvkumar.dev/fullchain.pem', delay: 900 },
+            { cmd: ' htop -n 1 | head -15', output: '  PID USER      PRI  NI  VIRT   RES   SHR S CPU% MEM%   TIME+  Command\n <span class="terminal-success">1234</span> root       20   0  120M  3548  2340 S  0.0  0.2  0:02.15 nginx: master\n <span class="terminal-success">5678</span> dhruv      20   0  512M  128M  4560 S  2.3  6.4  1:23.45 node server.js\n <span class="terminal-success">9012</span> mysql      20   0  890M  256M  8900 S  0.7 12.8  2:45.67 mysqld\n <span class="terminal-success">3456</span> redis      20   0   12M  4560  1230 S  0.1  0.2  0:12.34 redis-server', delay: 1000 },
+            { cmd: ' pm2 status', output: '┌─────┬──────────┬─────────┬────────┬──────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┐\n│ id  │ name     │ version │ mode   │ pid  │ uptime   │ ↺    │ status │ cpu      │ mem      │ user     │\n├─────┼──────────┼─────────┼────────┼──────┼──────────┼──────┼──────┼───────────┼──────────┼──────────┤\n│ <span class="terminal-success">0</span>   │ api      │ 1.0.0   │ fork   │ 5678 │ 5h       │ 0    │ <span class="terminal-success">online</span> │ 2.3%     │ 128.0mb  │ dhruv    │\n│ <span class="terminal-success">1</span>   │ worker   │ 1.0.0   │ cluster│ 9012 │ 5h       │ 0    │ <span class="terminal-success">online</span> │ 1.5%     │ 89.0mb   │ dhruv    │\n│ <span class="terminal-success">2</span>   │ bot      │ 1.0.0   │ fork   │ 1111 │ 3h       │ 0    │ <span class="terminal-success">online</span> │ 0.8%     │ 45.0mb   │ dhruv    │\n└─────┴──────────┴─────────┴────────┴──────┴──────────┴──────┴──────┴───────────┴──────────┴──────────┘', delay: 800 },
+            { cmd: ' git log --oneline -5', output: '<span class="terminal-success">a1b2c3d</span> feat: Add AI automation pipeline\n<span class="terminal-success">e4f5g6h</span> fix: Resolve Telegram bot webhook issue\n<span class="terminal-success">i7j8k9l</span> chore: Update Docker compose config\n<span class="terminal-success">m0n1o2p</span> feat: Implement Groq AI integration\n<span class="terminal-success">q3r4s5t</span> docs: Update README with new features', delay: 600 }
+        ];
+
+        let currentLine = 0;
+        const terminalBody = document.getElementById('terminalBody');
+
+        function typeTerminalLine() {
+            if (currentLine >= terminalLines.length) {
+                const cursor = document.createElement('span');
+                cursor.className = 'terminal-cursor';
+                const lastLine = terminalBody.lastElementChild;
+                if (lastLine) {
+                    const prompt = document.createElement('div');
+                    prompt.className = 'terminal-line';
+                    prompt.innerHTML = `<span class="terminal-prompt">dhruv@vps-prod:~$</span><span class="terminal-cursor"></span>`;
+                    terminalBody.appendChild(prompt);
+                }
+                return;
+            }
+
+            const line = terminalLines[currentLine];
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'terminal-line';
+            lineDiv.style.animationDelay = '0.1s';
+            lineDiv.innerHTML = `<span class="terminal-prompt">dhruv@vps-prod:~$</span><span class="terminal-command">${line.cmd}</span>`;
+            terminalBody.appendChild(lineDiv);
+
+            setTimeout(() => {
+                const outputDiv = document.createElement('div');
+                outputDiv.className = 'terminal-line';
+                outputDiv.style.animationDelay = '0.1s';
+                outputDiv.innerHTML = `<span class="terminal-output">${line.output}</span>`;
+                terminalBody.appendChild(outputDiv);
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+
+                currentLine++;
+                setTimeout(typeTerminalLine, 1200);
+            }, line.delay);
+        }
+
+        ScrollTrigger.create({
+            trigger: '#vps', start: 'top 70%',
+            onEnter: () => { setTimeout(typeTerminalLine, 500); },
+            once: true
+        });
+
+        // ===== CONTACT FORM =====
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = '✅ Message Sent!';
+                btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 3000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
